@@ -2,8 +2,9 @@ import { getCacheHeaders } from '#helpers/cache.js';
 import { getContentType } from '#helpers/content.js';
 import { displayTitle, recordPath, sections } from '#lib/records.js';
 import { getIndexEntries } from '#lib/server/records.js';
+import type { RequestEvent } from './$types';
 
-export async function GET({ url }) {
+export async function GET({ url }: RequestEvent) {
 	const entries = await getIndexEntries();
 
 	const combinedList = entries

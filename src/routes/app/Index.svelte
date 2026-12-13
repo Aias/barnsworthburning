@@ -31,7 +31,7 @@
 		<Link href="/records/26716">About</Link>
 	</li>
 	<li class="index-entry">
-		<Link href="/feed.xml" data-sveltekit-preload-data="false">RSS Feed</Link>
+		<Link href="/feed.xml" data-sveltekit-preload-data={false}>RSS Feed</Link>
 	</li>
 	<li class="index-entry">
 		<Link href="/records/27520">Contact</Link>
