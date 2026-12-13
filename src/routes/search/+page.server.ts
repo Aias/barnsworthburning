@@ -1,8 +1,9 @@
 import { getCacheHeaders } from '#helpers/cache.js';
 import { searchRecords } from '#lib/server/records.js';
 import { recordTypes } from '@aias/hozo';
+import type { PageServerLoadEvent } from './$types';
 
-export async function load({ url, setHeaders }) {
+export async function load({ url, setHeaders }: PageServerLoadEvent) {
 	const rawType = url.searchParams.get('type');
 	const type = recordTypes.find((recordType) => recordType === rawType);
 	const query = url.searchParams.get('q');

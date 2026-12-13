@@ -56,12 +56,12 @@
 		<button type="submit">Search</button>
 	</form>
 	<nav class="type-filter text-mono" aria-label="Filter by type">
-		<Link href={filterUrl()} active={!activeType} data-sveltekit-reset="false">All</Link>
+		<Link href={filterUrl()} active={!activeType} data-sveltekit-reset={false}>All</Link>
 		{#each Object.values(sections) as section (section.type)}
 			<Link
 				href={filterUrl(section.type)}
 				active={activeType === section.type}
-				data-sveltekit-reset="false">{section.label}</Link
+				data-sveltekit-reset={false}>{section.label}</Link
 			>
 		{/each}
 	</nav>
