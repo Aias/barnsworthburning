@@ -96,46 +96,46 @@
 	</li>
 	<li>
 		<fieldset class="mode-selector">
-			<label aria-label="Day Mode" title="Day Mode"
-				><input
+			<label aria-label="Day Mode" title="Day Mode">
+				<input
 					type="radio"
 					name="modeKey"
 					class="screenreader"
 					checked={currentMode === Mode.Light}
 					onchange={() => settings.setMode(Mode.Light)}
-				/><SunIcon /></label
-			>
-			<label aria-label="Match System Mode" title="Match System Mode"
-				><input
+				/><SunIcon />
+			</label>
+			<label aria-label="Match System Mode" title="Match System Mode">
+				<input
 					type="radio"
 					name="modeKey"
 					class="screenreader"
 					checked={currentMode === Mode.Auto}
 					onchange={() => settings.setMode(Mode.Auto)}
-				/><SunMoonIcon /></label
-			>
-			<label aria-label="Night Mode" title="Night Mode"
-				><input
+				/><SunMoonIcon />
+			</label>
+			<label aria-label="Night Mode" title="Night Mode">
+				<input
 					type="radio"
 					name="modeKey"
 					class="screenreader"
 					checked={currentMode === Mode.Dark}
 					onchange={() => settings.setMode(Mode.Dark)}
-				/><MoonIcon /></label
-			>
+				/><MoonIcon />
+			</label>
 		</fieldset>
 	</li>
 	<li>
 		<fieldset class="chroma-selector">
-			<label aria-label="Toggle Chroma" title="Toggle Chroma"
-				><input
+			<label aria-label="Toggle Chroma" title="Toggle Chroma">
+				<input
 					type="checkbox"
 					name="modeKey"
 					class="screenreader"
 					checked={currentChroma === Chroma.Chromatic}
 					onchange={() => settings.setChroma()}
-				/><PaletteIcon /></label
-			>
+				/><PaletteIcon />
+			</label>
 		</fieldset>
 	</li>
 </menu>

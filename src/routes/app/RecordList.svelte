@@ -31,11 +31,13 @@
 				<section>
 					<header>
 						<strong class="title">
-							<Link class="main-link" {record} inherit
-								>{displayTitle(record)}{#if snippet && record.abbreviation}<span
-										class="abbreviation">({record.abbreviation})</span
-									>{/if}</Link
-							>
+							<Link class="main-link" {record} inherit>
+								{displayTitle(record)}{#if snippet && record.abbreviation}<span
+										class="abbreviation"
+									>
+										({record.abbreviation})
+									</span>{/if}
+							</Link>
 						</strong>
 						{#if snippet && record.sense}
 							<span class="sense">{record.sense}</span>

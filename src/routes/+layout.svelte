@@ -153,9 +153,9 @@
 </div>
 {#if !isIndex && segments.length > 0}
 	<div class="aside-container">
-		<button class="trail-controls chromatic" aria-label="Close Panel" onclick={clearTrail}
-			><XIcon /></button
-		>
+		<button class="trail-controls chromatic" aria-label="Close Panel" onclick={clearTrail}>
+			<XIcon />
+		</button>
 		<aside class="app-aside">
 			<Trail {segments} class="app-trail" />
 		</aside>

@@ -38,7 +38,7 @@
 <nav {...restProps}>
 	{#each routes as route (route.path)}
 		<Link class="nav-link" active={route === activeRoute} href={route.path}>
-			<route.icon /><span class="nav-link__label">{route.name}</span></Link
-		>
+			<route.icon /><span class="nav-link__label">{route.name}</span>
+		</Link>
 	{/each}
 </nav>
