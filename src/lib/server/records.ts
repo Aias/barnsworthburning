@@ -737,6 +737,7 @@ const graphColumns = {
 	type: true,
 	title: true,
 	isPrivate: true,
+	isSyndicated: true,
 	recordCuratedAt: true,
 	recordCreatedAt: true
 } satisfies RecordsQueryConfig['columns'];
@@ -753,12 +754,15 @@ interface ContainmentRoot {
  * artifact with no listed artifact above it in the visible containment graph.
  * Each root carries its whole visible descendant tree, and a new descendant
  * anywhere in the tree resurfaces the root, so the graph loads whole — roots,
- * exclusions, and recency all come from one traversal.
+ * exclusions, and recency all come from one traversal. With `syndicatedOnly`,
+ * an unsyndicated record drops out along with everything beneath it.
  */
 async function rankContainmentRoots(
 	recencyColumn: 'recordCreatedAt' | 'recordCuratedAt',
-	limit: number
+	limit: number,
+	{ syndicatedOnly = false } = {}
 ): Promise<ContainmentRoot[]> {
+	const isIncluded = (record: GraphRecord) => record.isSyndicated || !syndicatedOnly;
 	const recencyOf = (record: Pick<RecordSelect, 'recordCreatedAt' | 'recordCuratedAt'>) =>
 		(record[recencyColumn] ?? record.recordCreatedAt).getTime();
 	const containmentLinks = await db.query.links.findMany({
@@ -780,7 +784,7 @@ async function rankContainmentRoots(
 		nodes.set(source.id, source);
 		nodes.set(target.id, target);
 		connect(parentIds, source.id, target.id);
-		connect(childIds, target.id, source.id);
+		if (isIncluded(source)) connect(childIds, target.id, source.id);
 	}
 
 	const listedArtifact = (record: GraphRecord) => isListable(record) && record.type === 'artifact';
@@ -798,9 +802,10 @@ async function rankContainmentRoots(
 	const roots = [...nodes.values()].filter(
 		(node) =>
 			listedArtifact(node) &&
+			isIncluded(node) &&
 			![...traverse(node.id, parentIds)].some((ancestorId) => {
 				const ancestor = nodes.get(ancestorId);
-				return ancestor !== undefined && listedArtifact(ancestor);
+				return ancestor !== undefined && (listedArtifact(ancestor) || !isIncluded(ancestor));
 			})
 	);
 	const treeCandidates = roots.map((root) => {
@@ -815,14 +820,15 @@ async function rankContainmentRoots(
 		return { id: root.id, recency, descendantIds };
 	});
 
-	// Every listed artifact in the graph either roots one of the tree candidates
-	// or renders inside one, so the standalone scan covers only records outside
+	// Every listed artifact in the graph roots one of the tree candidates, renders
+	// inside one, or is excluded, so the standalone scan covers only records outside
 	// the graph.
 	const graphListedIds = [...nodes.values()].filter(listedArtifact).map((node) => node.id);
 	const standaloneRows = await db.query.records.findMany({
 		where: {
 			type: 'artifact',
 			...isListed,
+			...(syndicatedOnly ? { isSyndicated: true } : {}),
 			...(graphListedIds.length > 0 ? { id: { notIn: graphListedIds } } : {})
 		},
 		columns: { id: true, recordCreatedAt: true, recordCuratedAt: true },
@@ -843,7 +849,9 @@ async function rankContainmentRoots(
 }
 
 export async function getFeedEntries(): Promise<FeedEntry[]> {
-	const ranked = await rankContainmentRoots('recordCreatedAt', FEED_LIMIT);
+	const ranked = await rankContainmentRoots('recordCreatedAt', FEED_LIMIT, {
+		syndicatedOnly: true
+	});
 	if (ranked.length === 0) return [];
 
 	const cardIds = [...new Set(ranked.flatMap((entry) => [entry.id, ...entry.descendantIds]))];
