@@ -16,7 +16,7 @@
 	);
 </script>
 
-<ol class="index" class:themed={true} {...restProps}>
+<ol {...restProps} class={[restProps.class, 'themed']}>
 	{#each index as entry (entry.id)}
 		<li class="index-entry">
 			<Link class="entity-link" record={entry} active={entry.id === currentId}>

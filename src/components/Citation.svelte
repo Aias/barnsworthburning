@@ -21,7 +21,7 @@
 </script>
 
 {#if format || creators.length > 0 || attributions.length > 0 || source}
-	<svelte:element this={element} class:citation={true} class={classnames(className, 'text-mono')}>
+	<svelte:element this={element} class={classnames(className, 'text-mono', 'citation')}>
 		{#if format}
 			<span class="article">{getArticle(format)}</span>
 			<strong class="format">{format}</strong>
@@ -32,7 +32,7 @@
 			<span class="attribution">{group.label}</span>
 			<CreatorList creators={group.records} />{/each}
 		{#if source}
-			{@const sourceUrl = new URL(source)}
+			{const sourceUrl = $derived(new URL(source))}
 			<Link href={source} class="source-link" target="_blank" rel="noopener">
 				{sourceUrl.hostname}&nbsp;<ArrowUpRightIcon />
 			</Link>

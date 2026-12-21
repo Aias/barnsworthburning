@@ -76,8 +76,7 @@
 		<fieldset class="theme-selector">
 			{#each settings.paletteOptions as paletteKey (paletteKey)}
 				<label
-					class={paletteKey}
-					class:chromatic={true}
+					class={[paletteKey, 'chromatic']}
 					aria-label={titleCase(paletteKey)}
 					title={titleCase(paletteKey)}
 				>

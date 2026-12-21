@@ -122,10 +122,10 @@
 </script>
 
 <svelte:window
-	on:keydown={handleKeydown}
-	on:keyup={handleInteractions}
-	on:mouseenter={handleInteractions}
-	on:mouseleave={handleInteractions}
+	onkeydown={handleKeydown}
+	onkeyup={handleInteractions}
+	onmouseenter={handleInteractions}
+	onmouseleave={handleInteractions}
 />
 {#if !isRecordDetail}
 	<SEO />

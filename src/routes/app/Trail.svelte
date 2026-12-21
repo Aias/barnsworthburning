@@ -13,7 +13,7 @@
 	setContext('openRecordIds', () => segments.map((segment) => segment.entityId));
 </script>
 
-<ol class:trail={true} {...restProps}>
+<ol {...restProps} class={[restProps.class, 'trail']}>
 	{#each segments as segment (segment.entityId)}
 		<li class={classnames('segment', 'chromatic', segment.color)}>
 			<hr class="segment-separator" />

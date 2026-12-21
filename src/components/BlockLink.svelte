@@ -49,9 +49,9 @@
 
 <svelte:element
 	this={element}
-	class:block-link={!suppress}
 	onclick={handleBlockLinkClick}
 	{...restProps}
+	class={[restProps.class, { 'block-link': !suppress }]}
 >
 	{@render children()}
 </svelte:element>

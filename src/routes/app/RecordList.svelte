@@ -21,9 +21,11 @@
 
 <ul class="block-list compact">
 	{#each records as record (record.id)}
-		{@const snippet = recordPreview(record) || record.childPreview}
-		{@const media = visualMedia(record.media)[0] ?? record.childMedia}
-		{@const descriptor = formatLabel(record.format) ?? sections[record.type].singular.toLowerCase()}
+		{const snippet = $derived(recordPreview(record) || record.childPreview)}
+		{const media = $derived(visualMedia(record.media)[0] ?? record.childMedia)}
+		{const descriptor = $derived(
+			formatLabel(record.format) ?? sections[record.type].singular.toLowerCase()
+		)}
 		<!-- Alias and sense sit beside the title, unless the second line has no prose
 		to show, in which case they fill it instead of the bare descriptor. -->
 		<BlockLink element="li">

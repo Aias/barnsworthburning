@@ -48,6 +48,11 @@
 	};
 </script>
 
-<a onclick={handleClick} href={url} class:inherit class:active class:muted {...restProps}>
+<a
+	onclick={handleClick}
+	href={url}
+	{...restProps}
+	class={[restProps.class, { inherit, active, muted }]}
+>
 	{@render children()}
 </a>
