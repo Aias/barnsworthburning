@@ -5,7 +5,7 @@
     "": {
       "name": "barnsworthburning",
       "dependencies": {
-        "@aias/hozo": "~0.13.1",
+        "@aias/hozo": "~0.14.0",
         "drizzle-orm": "1.0.0-rc.6",
         "marked": "~18.4.2",
         "normalize.css": "~8.0.1",
@@ -34,7 +34,7 @@
     },
   },
   "packages": {
-    "@aias/hozo": ["@aias/hozo@0.13.1", "", { "peerDependencies": { "drizzle-orm": "1.0.0-rc.6", "zod": "~4.6.7" } }, "sha512-tJIigvooZRklLdk1gX8KksL2BVdMp7BmRY82EvfOq9RTUZzxbig7CQf532LUfENS43tV/fZRF/oQhxCnrb+1Qg=="],
+    "@aias/hozo": ["@aias/hozo@0.14.0", "", { "peerDependencies": { "drizzle-orm": "1.0.0-rc.6", "zod": "~4.6.7" } }, "sha512-fmGFtzoJ8otjNfJjoZ8WyoxYldMw6fRwsej6gp7lUD+pSwfxw9x0sz/6kqEkLp5ZOF2BLgmiLUcu6Z99QpTPFQ=="],
 
     "@jridgewell/gen-mapping": ["@jridgewell/gen-mapping@0.3.13", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.0", "@jridgewell/trace-mapping": "^0.3.24" } }, "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="],
 
