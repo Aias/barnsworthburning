@@ -16,8 +16,10 @@
 		href={resolve('/records/[id=id]/[[slug]]', {
 			id: group.id,
 			slug: recordSlug(group) || undefined
-		})}>{displayTitle(group)}</a
+		})}
 	>
+		{displayTitle(group)}
+	</a>
 </span>{#each group.top as link (link.id)}
 	<span class="group-item">
 		<Link record={link} inherit>{displayTitle(link)}</Link>

@@ -8,4 +8,4 @@
 	let { type, inline = false, value = $bindable(), ...restProps }: TextInputProps = $props();
 </script>
 
-<input class:inline {type} bind:value {...restProps} />
+<input {type} bind:value {...restProps} class={[restProps.class, { inline }]} />

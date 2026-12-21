@@ -27,7 +27,7 @@
 		{#if typeof symbol === 'string'}
 			<span class="relation-label">{symbol}</span>
 		{:else}
-			{@const Symbol = symbol}
+			{const Symbol = $derived(symbol)}
 			<Symbol class="relation-symbol" />
 		{/if}
 		<ol>

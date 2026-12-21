@@ -84,8 +84,10 @@
 						href={rcrUrl}
 						target="_blank"
 						rel="noopener external"
-						title="Open in Red Cliff Record"><CloudIcon /></a
+						title="Open in Red Cliff Record"
 					>
+						<CloudIcon />
+					</a>
 				{/if}
 			</header>
 		{/if}

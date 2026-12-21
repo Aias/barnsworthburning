@@ -61,8 +61,10 @@
 			<Link
 				href={filterUrl(section.type)}
 				active={activeType === section.type}
-				data-sveltekit-reset={false}>{section.label}</Link
+				data-sveltekit-reset={false}
 			>
+				{section.label}
+			</Link>
 		{/each}
 	</nav>
 </div>

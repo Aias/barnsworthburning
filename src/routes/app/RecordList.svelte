@@ -21,9 +21,11 @@
 
 <ul class="block-list compact">
 	{#each records as record (record.id)}
-		{@const snippet = recordPreview(record) || record.childPreview}
-		{@const media = visualMedia(record.media)[0] ?? record.childMedia}
-		{@const descriptor = formatLabel(record.format) ?? sections[record.type].singular.toLowerCase()}
+		{const snippet = $derived(recordPreview(record) || record.childPreview)}
+		{const media = $derived(visualMedia(record.media)[0] ?? record.childMedia)}
+		{const descriptor = $derived(
+			formatLabel(record.format) ?? sections[record.type].singular.toLowerCase()
+		)}
 		<!-- Alias and sense sit beside the title, unless the second line has no prose
 		to show, in which case they fill it instead of the bare descriptor. -->
 		<BlockLink element="li">
@@ -31,11 +33,13 @@
 				<section>
 					<header>
 						<strong class="title">
-							<Link class="main-link" {record} inherit
-								>{displayTitle(record)}{#if snippet && record.abbreviation}<span
-										class="abbreviation">({record.abbreviation})</span
-									>{/if}</Link
-							>
+							<Link class="main-link" {record} inherit>
+								{displayTitle(record)}{#if snippet && record.abbreviation}<span
+										class="abbreviation"
+									>
+										({record.abbreviation})
+									</span>{/if}
+							</Link>
 						</strong>
 						{#if snippet && record.sense}
 							<span class="sense">{record.sense}</span>
