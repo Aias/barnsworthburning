@@ -28,9 +28,11 @@
 		{/if}{#if creators.length > 0}
 			{#if format}{' by'}{/if}
 			<CreatorList {creators} />
-		{/if}{#each attributions as group, i (group.label)}{#if format || creators.length > 0 || i > 0};{/if}
+		{/if}{#each attributions as group, i (group.label)}
+			{#if format || creators.length > 0 || i > 0};{/if}
 			<span class="attribution">{group.label}</span>
-			<CreatorList creators={group.records} />{/each}
+			<CreatorList creators={group.records} />
+		{/each}
 		{#if source}
 			{const sourceUrl = $derived(new URL(source))}
 			<Link href={source} class="source-link" target="_blank" rel="noopener">

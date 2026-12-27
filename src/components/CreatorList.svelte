@@ -11,11 +11,8 @@
 </script>
 
 <span {...restProps}>
-	{#each creators as creator, i (creator.id)}{i > 0
-			? i + 1 === creators.length
-				? ' & '
-				: ', '
-			: ''}
+	{#each creators as creator, i (creator.id)}
+		{i > 0 ? (i + 1 === creators.length ? ' & ' : ', ') : ''}
 		<Link record={creator}>{displayTitle(creator)}</Link>
 	{/each}
 </span>
