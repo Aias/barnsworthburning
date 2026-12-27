@@ -34,11 +34,9 @@
 					<header>
 						<strong class="title">
 							<Link class="main-link" {record} inherit>
-								{displayTitle(record)}{#if snippet && record.abbreviation}<span
-										class="abbreviation"
-									>
-										({record.abbreviation})
-									</span>{/if}
+								{displayTitle(record)}{#if snippet && record.abbreviation}
+									<span class="abbreviation">({record.abbreviation})</span>
+								{/if}
 							</Link>
 						</strong>
 						{#if snippet && record.sense}
@@ -54,7 +52,8 @@
 						</blockquote>
 					{:else if record.abbreviation || record.sense}
 						<p class="summary">
-							{#if record.abbreviation}<span class="abbreviation">({record.abbreviation})</span>
+							{#if record.abbreviation}
+								<span class="abbreviation">({record.abbreviation})</span>
 							{/if}{#if record.sense}<span class="sense">{record.sense}</span>{/if}
 						</p>
 					{:else}
